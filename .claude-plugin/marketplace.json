@@ -1,0 +1,16 @@
+{
+  "name": "ai-sdlc",
+  "owner": {
+    "name": "Informatropico"
+  },
+  "metadata": {
+    "description": "Marketplace locale per il plugin ai-sdlc-workflow."
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc-workflow",
+      "source": "./",
+      "description": "Metodo AI-SDLC personale: skill sdlc-intent e sdlc-plan, agnostiche rispetto allo stack."
+    }
+  ]
+}

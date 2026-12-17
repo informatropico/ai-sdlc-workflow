@@ -1,0 +1,127 @@
+# ai-sdlc-workflow
+
+Il mio metodo AI-SDLC personale, distribuito come **plugin di Claude Code** ed **estensione di Gemini CLI**. Le skill seguono lo standard [Agent Skills](https://agentskills.io) e restano agnostiche rispetto allo stack: nessuna regola di linguaggio o framework.
+
+## Il metodo
+
+Ogni passo produce un documento nel progetto, in `docs/`, che diventa l'input del passo successivo.
+
+| Passo | Skill | Output | Contenuto |
+|---|---|---|---|
+| 1 | `sdlc-intent` | `docs/intent.md` | Cosa e perché, senza dettagli tecnici |
+| 2 | `sdlc-plan` | `docs/plan.md` | File da toccare, ordine dei task, test di verifica |
+| … | (da aggiungere) | | |
+
+`sdlc-plan` legge anche `docs/spec.md` se presente.
+
+## Architettura
+
+### Perché un repository separato
+
+- **Una sola fonte**: il metodo vive qui ed è condiviso da tutti i progetti, invece di essere copiato in ognuno.
+- **Versionato**: ogni modifica ha una versione e un changelog; i progetti scelgono quando aggiornare.
+- **Agnostico**: qui non c'è nulla di specifico di un linguaggio o framework. Le regole di stack restano nei repository dei progetti (per esempio nei loro `CLAUDE.md` / `GEMINI.md`).
+- **Nessun inquinamento**: i repository dei progetti non contengono copie delle skill, solo i documenti prodotti (`docs/intent.md`, `docs/plan.md`).
+
+### Struttura
+
+```
+ai-sdlc-workflow/
+├── .claude-plugin/
+│   ├── plugin.json          # manifest del plugin Claude Code
+│   └── marketplace.json     # marketplace locale "ai-sdlc"
+├── gemini-extension.json    # manifest dell'estensione Gemini CLI
+├── .agents/skills/          # FONTE CANONICA delle skill (standard agentskills.io)
+│   ├── sdlc-intent/
+│   │   ├── SKILL.md
+│   │   ├── templates/       # modelli dei documenti, caricati solo al momento di scriverli
+│   │   └── references/      # guide di approfondimento, caricate solo quando servono
+│   └── sdlc-plan/ …
+├── skills -> .agents/skills # symlink: cartella predefinita letta da Claude Code e Gemini CLI
+├── CHANGELOG.md
+└── README.md
+```
+
+Claude Code e le estensioni Gemini CLI cercano le skill nella cartella `skills/` alla radice. Le skill si modificano **solo** in `.agents/skills/`; il symlink `skills` le espone a entrambi i tool senza duplicarle.
+
+> **Windows**: serve `git config core.symlinks true` (e i permessi per creare symlink) prima di clonare, altrimenti `skills` diventa un file di testo.
+
+## Installazione in Claude Code
+
+Sostituisci `/percorso/ai-sdlc-workflow` con il percorso assoluto di questo repository.
+
+**Prova rapida (solo per la sessione corrente):**
+
+```bash
+claude --plugin-dir /percorso/ai-sdlc-workflow
+```
+
+**Installazione stabile tramite il marketplace locale:**
+
+```text
+/plugin marketplace add /percorso/ai-sdlc-workflow
+/plugin install ai-sdlc-workflow@ai-sdlc
+```
+
+In alternativa, dal terminale e con scope di progetto (la scelta viene scritta in `.claude/settings.json` del progetto e condivisa con chi lo clona):
+
+```bash
+claude plugin marketplace add /percorso/ai-sdlc-workflow
+claude plugin install ai-sdlc-workflow@ai-sdlc --scope project
+```
+
+Le skill si invocano come `/ai-sdlc-workflow:sdlc-intent` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
+
+## Installazione in Gemini CLI
+
+**Collegamento live (le modifiche a questo repo sono subito visibili):**
+
+```bash
+gemini extensions link /percorso/ai-sdlc-workflow
+```
+
+**Installazione da git (copia bloccata su una versione):**
+
+```bash
+gemini extensions install <url-del-repo> --ref v0.1.0
+```
+
+**Solo le skill, senza estensione** (dentro una sessione Gemini):
+
+```text
+/skills link /percorso/ai-sdlc-workflow/.agents/skills
+```
+
+Verifica con `/skills list` (in sessione) o `gemini skills list --all`.
+
+## Aggiornamento nei progetti
+
+Quando il metodo evolve:
+
+1. Modifica le skill in `.agents/skills/`.
+2. Aggiorna **insieme** la versione in `.claude-plugin/plugin.json` e `gemini-extension.json`, e aggiungi una voce in `CHANGELOG.md`.
+3. Fai commit e crea un tag: `git tag v0.2.0`.
+
+Poi, lato progetti:
+
+| Tool | Come è installato | Come aggiornare |
+|---|---|---|
+| Claude Code | `--plugin-dir` | Niente: legge sempre i file correnti |
+| Claude Code | marketplace locale | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
+| Gemini CLI | `extensions link` | Niente: il collegamento è live |
+| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`) |
+
+## Aggiungere una skill
+
+1. Crea `.agents/skills/<nome-skill>/SKILL.md`. Il nome della cartella deve coincidere con il campo `name`.
+2. Frontmatter: `name` e `description` obbligatori. La `description` dice cosa fa la skill **e quando usarla**: è l'unica parte sempre caricata.
+3. Tieni `SKILL.md` breve (procedura e regole). Sposta modelli in `templates/` e approfondimenti in `references/`, e indica nel corpo **quando** leggerli (progressive disclosure).
+4. Usa solo campi dello standard agentskills.io; campi specifici di Claude Code (per esempio `argument-hint`) sono ammessi e Gemini li ignora.
+5. Nessuna regola di stack: se una skill ha bisogno di comandi di build o test, li ricava dal progetto.
+6. Verifica con `claude plugin validate /percorso/ai-sdlc-workflow`.
+
+## Risoluzione problemi
+
+- **`claude plugin validate` avvisa che `skills` è un symlink**: è atteso. Claude Code carica un symlink se punta dentro la cartella del plugin, come in questo caso. Il validatore elenca comunque le skill trovate nella sezione "Provides".
+- **Claude Code non vede le skill dopo l'installazione**: controlla che il symlink sia relativo (`readlink skills` deve dare `.agents/skills`). Come ultima risorsa, sostituisci il symlink con una copia di `.agents/skills`, ricordando che a quel punto va tenuta sincronizzata.
+- **Gemini non vede le skill dell'estensione**: controlla che `ls skills/` mostri le cartelle delle skill (symlink risolto).
