@@ -48,42 +48,48 @@ Claude Code e le estensioni Gemini CLI cercano le skill nella cartella `skills/`
 
 ## Installazione in Claude Code
 
-Sostituisci `/percorso/ai-sdlc-workflow` con il percorso assoluto di questo repository.
-
-**Prova rapida (solo per la sessione corrente):**
-
-```bash
-claude --plugin-dir /percorso/ai-sdlc-workflow
-```
-
-**Installazione stabile tramite il marketplace locale:**
+**Installazione da GitHub (consigliata):**
 
 ```text
-/plugin marketplace add /percorso/ai-sdlc-workflow
+/plugin marketplace add informatropico/ai-sdlc-workflow
 /plugin install ai-sdlc-workflow@ai-sdlc
 ```
 
 In alternativa, dal terminale e con scope di progetto (la scelta viene scritta in `.claude/settings.json` del progetto e condivisa con chi lo clona):
 
 ```bash
-claude plugin marketplace add /percorso/ai-sdlc-workflow
+claude plugin marketplace add informatropico/ai-sdlc-workflow
 claude plugin install ai-sdlc-workflow@ai-sdlc --scope project
+```
+
+**Da una copia locale** (per sviluppare il metodo stesso). Sostituisci `/percorso/ai-sdlc-workflow` con il percorso assoluto del clone:
+
+```bash
+# Solo per la sessione corrente
+claude --plugin-dir /percorso/ai-sdlc-workflow
+```
+
+```text
+/plugin marketplace add /percorso/ai-sdlc-workflow
+/plugin install ai-sdlc-workflow@ai-sdlc
 ```
 
 Le skill si invocano come `/ai-sdlc-workflow:sdlc-intent` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
 
 ## Installazione in Gemini CLI
 
-**Collegamento live (le modifiche a questo repo sono subito visibili):**
+**Installazione da GitHub (consigliata, bloccata su una versione):**
+
+```bash
+gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.1.0
+```
+
+Sostituisci `v0.1.0` con il tag più recente (vedi `CHANGELOG.md`).
+
+**Collegamento live a una copia locale** (per sviluppare il metodo: le modifiche sono subito visibili):
 
 ```bash
 gemini extensions link /percorso/ai-sdlc-workflow
-```
-
-**Installazione da git (copia bloccata su una versione):**
-
-```bash
-gemini extensions install <url-del-repo> --ref v0.1.0
 ```
 
 **Solo le skill, senza estensione** (dentro una sessione Gemini):
@@ -100,16 +106,16 @@ Quando il metodo evolve:
 
 1. Modifica le skill in `.agents/skills/`.
 2. Aggiorna **insieme** la versione in `.claude-plugin/plugin.json` e `gemini-extension.json`, e aggiungi una voce in `CHANGELOG.md`.
-3. Fai commit e crea un tag: `git tag v0.2.0`.
+3. Fai commit, crea un tag e pubblica entrambi: `git tag -a v0.2.0 -m "v0.2.0"` poi `git push origin main v0.2.0`.
 
 Poi, lato progetti:
 
 | Tool | Come è installato | Come aggiornare |
 |---|---|---|
 | Claude Code | `--plugin-dir` | Niente: legge sempre i file correnti |
-| Claude Code | marketplace locale | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
+| Claude Code | marketplace (GitHub o locale) | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
 | Gemini CLI | `extensions link` | Niente: il collegamento è live |
-| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`) |
+| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.2.0` |
 
 ## Aggiungere una skill
 
