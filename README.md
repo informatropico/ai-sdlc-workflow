@@ -8,11 +8,12 @@ Ogni passo produce un documento nel progetto, in `docs/`, che diventa l'input de
 
 | Passo | Skill | Output | Contenuto |
 |---|---|---|---|
-| 1 | `sdlc-intent` | `docs/intent.md` | Cosa e perché, senza dettagli tecnici |
-| 2 | `sdlc-plan` | `docs/plan.md` | File da toccare, ordine dei task, test di verifica |
+| 1 | `sdlc-intent` | `docs/intent.md` | Cosa e perché, senza dettagli tecnici, su una fetta verticale piccola (Story Splitting) |
+| 2 | `sdlc-spec` | `docs/spec.md` | Example Mapping (storia, regole, esempi, domande) e requisiti in sintassi EARS |
+| 3 | `sdlc-plan` | `docs/plan.md` | File da toccare, ordine dei task, rischi, test automatici di verifica |
 | … | (da aggiungere) | | |
 
-`sdlc-plan` legge anche `docs/spec.md` se presente.
+Ogni skill si ferma se manca il documento del passo precedente: `sdlc-spec` richiede `docs/intent.md`, `sdlc-plan` richiede `docs/intent.md` e `docs/spec.md`. `sdlc-plan` non scrive codice: chiede approvazione esplicita sul piano.
 
 ## Architettura
 
@@ -21,7 +22,7 @@ Ogni passo produce un documento nel progetto, in `docs/`, che diventa l'input de
 - **Una sola fonte**: il metodo vive qui ed è condiviso da tutti i progetti, invece di essere copiato in ognuno.
 - **Versionato**: ogni modifica ha una versione e un changelog; i progetti scelgono quando aggiornare.
 - **Agnostico**: qui non c'è nulla di specifico di un linguaggio o framework. Le regole di stack restano nei repository dei progetti (per esempio nei loro `CLAUDE.md` / `GEMINI.md`).
-- **Nessun inquinamento**: i repository dei progetti non contengono copie delle skill, solo i documenti prodotti (`docs/intent.md`, `docs/plan.md`).
+- **Nessun inquinamento**: i repository dei progetti non contengono copie delle skill, solo i documenti prodotti (`docs/intent.md`, `docs/spec.md`, `docs/plan.md`).
 
 ### Struttura
 
@@ -36,6 +37,7 @@ ai-sdlc-workflow/
 │   │   ├── SKILL.md
 │   │   ├── templates/       # modelli dei documenti, caricati solo al momento di scriverli
 │   │   └── references/      # guide di approfondimento, caricate solo quando servono
+│   ├── sdlc-spec/ …
 │   └── sdlc-plan/ …
 ├── skills -> .agents/skills # symlink: cartella predefinita letta da Claude Code e Gemini CLI
 ├── CHANGELOG.md
@@ -74,17 +76,17 @@ claude --plugin-dir /percorso/ai-sdlc-workflow
 /plugin install ai-sdlc-workflow@ai-sdlc
 ```
 
-Le skill si invocano come `/ai-sdlc-workflow:sdlc-intent` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
+Le skill si invocano come `/ai-sdlc-workflow:sdlc-intent`, `/ai-sdlc-workflow:sdlc-spec` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
 
 ## Installazione in Gemini CLI
 
 **Installazione da GitHub (consigliata, bloccata su una versione):**
 
 ```bash
-gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.1.0
+gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.2.0
 ```
 
-Sostituisci `v0.1.0` con il tag più recente (vedi `CHANGELOG.md`).
+Sostituisci `v0.2.0` con il tag più recente (vedi `CHANGELOG.md`).
 
 **Collegamento live a una copia locale** (per sviluppare il metodo: le modifiche sono subito visibili):
 
@@ -116,6 +118,14 @@ Poi, lato progetti:
 | Claude Code | marketplace (GitHub o locale) | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
 | Gemini CLI | `extensions link` | Niente: il collegamento è live |
 | Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.2.0` |
+
+Dopo l'aggiornamento, controlla con `/skills list` (Gemini) o con `/` seguito da `ai-sdlc-workflow:` (Claude Code) che compaiano tutte le skill, compresa `sdlc-spec`.
+
+### Note per il passaggio a v0.2.0
+
+- Nuova skill `sdlc-spec` tra `sdlc-intent` e `sdlc-plan`.
+- `sdlc-plan` ora **richiede** `docs/spec.md`: nei progetti che hanno solo `docs/intent.md`, esegui prima `sdlc-spec`.
+- Il modello di `docs/intent.md` ha nuove sezioni ("Utenti e sistemi coinvolti", "Questioni aperte", "Fette successive (candidate)"). I file esistenti restano validi; `sdlc-intent` li riallinea al prossimo aggiornamento.
 
 ## Aggiungere una skill
 

@@ -4,6 +4,8 @@ Applicala prima di scrivere `docs/plan.md`.
 
 ## Copertura
 - [ ] Ogni criterio di successo dell'intento è coperto da almeno un task e da una verifica.
+- [ ] Ogni requisito EARS della spec (R…) e ogni caso limite o non funzionale (N…) ha almeno un task e un test in "Proof".
+- [ ] Le assunzioni della spec non sono contraddette dal piano.
 - [ ] Ciò che l'intento mette fuori ambito non compare nei task.
 
 ## Task

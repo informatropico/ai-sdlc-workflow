@@ -5,21 +5,25 @@ _Ultimo aggiornamento: <AAAA-MM-GG>_
 ## Problema
 <Quale problema esiste oggi, in 2–4 frasi.>
 
-## Per chi
-<Chi è coinvolto o ne trae beneficio.>
-
 ## Risultato atteso
-<Che cosa cambia per queste persone quando il lavoro è fatto.>
+<Che cosa cambia per chi è coinvolto quando il lavoro è fatto.>
 
-## Criteri di successo
-- <Criterio osservabile 1>
-- <Criterio osservabile 2>
+Criteri di successo (osservabili, verificabili con un sì o un no):
+- <Criterio 1>
+- <Criterio 2>
 
-## Fuori ambito
-- <Cosa non faremo>
+## Utenti e sistemi coinvolti
+- <Persona o ruolo che usa o subisce il risultato>
+- <Sistema esterno con cui interagisce, descritto per ruolo e non per tecnologia>
 
 ## Vincoli
 - <Vincolo non tecnico: tempi, budget, normative, persone>
 
-## Domande aperte
-- <Punto ancora da chiarire, oppure "Nessuna">
+## Fuori ambito
+- <Cosa non faremo in questa fetta>
+
+### Fette successive (candidate)
+- <Altra fetta emersa dallo Story Splitting, in una riga, oppure "Nessuna">
+
+## Questioni aperte
+- <Dubbio su questa fetta da chiarire in `sdlc-spec`, oppure "Nessuna">
