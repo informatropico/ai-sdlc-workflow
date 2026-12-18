@@ -21,6 +21,8 @@ sdlc-discovery  ->  sdlc-intent  ->  sdlc-spec  ->  sdlc-plan
 - La Discovery è facoltativa ma consigliata per domini nuovi o poco chiari. Si fa una volta per contesto; da una story map nascono più feature.
 - Ogni skill si ferma se manca il documento del passo precedente della stessa feature. `sdlc-plan` non scrive codice: chiede approvazione esplicita sul piano.
 - `docs/GLOSSARY.md` è il linguaggio comune del progetto: la Discovery lo crea, `sdlc-intent` e `sdlc-spec` lo controllano e lo aggiornano, così i termini non cambiano da una slice all'altra.
+- Ogni contesto ha un **prefisso** univoco (per esempio `PASS`, `LEZ`), scelto all'inizio della Discovery. Le storie della story map si chiamano `<PREFISSO>-S<slice>.<n>` (`PASS-S1.1`) e con questo identificativo completo compaiono in `intent.md`, in `spec.md` e nella "Promozione a feature" della story map, anche quando nel progetto ci sono più Discovery.
+- **Cross-Context Check**: `sdlc-discovery` (prima di validare il canvas), `sdlc-intent` e `sdlc-spec` (prima di finalizzare) confrontano il lavoro con tutti gli altri `docs/discovery/*/03-context-canvas.md` e con il glossario. Termini in conflitto, risorse contese o assunzioni contraddittorie diventano **Hotspot bloccanti** (`PASS-HB1`): finché l'utente non li decide, la skill non va avanti.
 
 ### Documenti nel progetto ospite
 
@@ -109,10 +111,10 @@ Le skill si invocano come `/ai-sdlc-workflow:sdlc-discovery`, `/ai-sdlc-workflow
 **Installazione da GitHub (consigliata, bloccata su una versione):**
 
 ```bash
-gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.3.0
+gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.4.0
 ```
 
-Sostituisci `v0.3.0` con il tag più recente (vedi `CHANGELOG.md`).
+Sostituisci `v0.4.0` con il tag più recente (vedi `CHANGELOG.md`).
 
 **Collegamento live a una copia locale** (per sviluppare il metodo: le modifiche sono subito visibili):
 
@@ -134,7 +136,7 @@ Quando il metodo evolve:
 
 1. Modifica le skill in `.agents/skills/`.
 2. Aggiorna **insieme** la versione in `.claude-plugin/plugin.json` e `gemini-extension.json`, e aggiungi una voce in `CHANGELOG.md`.
-3. Fai commit, crea un tag e pubblica entrambi: `git tag -a v0.3.0 -m "v0.3.0"` poi `git push origin main v0.3.0`.
+3. Fai commit, crea un tag e pubblica entrambi: `git tag -a v0.4.0 -m "v0.4.0"` poi `git push origin main v0.4.0`.
 
 Poi, lato progetti:
 
@@ -143,9 +145,15 @@ Poi, lato progetti:
 | Claude Code | `--plugin-dir` | Niente: legge sempre i file correnti |
 | Claude Code | marketplace (GitHub o locale) | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
 | Gemini CLI | `extensions link` | Niente: il collegamento è live |
-| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.3.0` |
+| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.4.0` |
 
 Dopo l'aggiornamento, controlla con `/skills list` (Gemini) o con `/` seguito da `ai-sdlc-workflow:` (Claude Code) che compaiano tutte le skill, compresa `sdlc-discovery`.
+
+### Note per il passaggio a v0.4.0
+
+- Le story map create con la v0.3.0 hanno identificativi senza prefisso (`S1.1`). `sdlc-discovery` e `sdlc-intent` se ne accorgono e propongono di aggiungere il prefisso a tutti gli identificativi, comprese le feature già promosse; non lo fanno senza conferma.
+- I canvas esistenti non hanno le sezioni "Relazioni con altri contesti" e "Hotspot bloccanti": vengono aggiunte al primo Cross-Context Check che li coinvolge.
+- `intent.md` e `spec.md` hanno una nuova sezione "Impatti su altri contesti"; i file esistenti restano validi.
 
 ### Note per il passaggio a v0.3.0
 

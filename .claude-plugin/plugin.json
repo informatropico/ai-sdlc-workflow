@@ -1,7 +1,7 @@
 {
   "name": "ai-sdlc-workflow",
   "displayName": "AI-SDLC Workflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Metodo AI-SDLC personale: skill agnostiche rispetto allo stack per guidare discovery, intent, spec, plan e i passi successivi del ciclo di sviluppo.",
   "author": {
     "name": "Informatropico"

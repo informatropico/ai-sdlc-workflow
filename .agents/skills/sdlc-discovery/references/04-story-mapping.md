@@ -14,7 +14,10 @@ Il Backbone è la fila orizzontale delle **attività** dell'utente, nell'ordine 
 
 ## Storie
 
-Sotto ogni step ci sono le storie: frasi brevi, una per comportamento, con un identificativo `S<slice>.<n>` (S1.1, S2.3…).
+Sotto ogni step ci sono le storie: frasi brevi, una per comportamento, con un identificativo `<PREFISSO>-S<slice>.<n>` (`PASS-S1.1`, `PASS-S2.3`…).
+
+- Il prefisso è quello scelto al Passo 0: rende l'identificativo unico in tutto il progetto, anche con più Discovery.
+- Un identificativo già promosso a feature non si riusa e non si rinumera. Se una storia cambia slice, prende un nuovo identificativo e quello vecchio resta annotato come "spostata in …".
 
 Una buona storia è comprensibile per chi lavora nel dominio, si completa da sola, e si verifica con un esempio.
 
@@ -34,7 +37,7 @@ Regole per tagliare:
 
 ## Collegamento a `sdlc-intent`
 
-Ogni slice, o un gruppo di storie di una slice, può diventare una feature con `sdlc-intent`. Gli identificativi delle storie permettono di risalire all'origine.
+Ogni slice, o un gruppo di storie di una slice, può diventare una feature con `sdlc-intent`. Gli identificativi completi (`PASS-S1.1`) vengono riportati in `intent.md` e `spec.md` e permettono di risalire all'origine.
 
 ## Errori tipici
 

@@ -1,6 +1,6 @@
 # EventStorming: <nome del contesto>
 
-_Ultimo aggiornamento: <AAAA-MM-GG> · Fonte: 01-domain-story.md · Stato: <bozza / validato>_
+_Ultimo aggiornamento: <AAAA-MM-GG> · Fonte: 01-domain-story.md · Prefisso: <PREFISSO> · Stato: <bozza / validato>_
 
 ## Corsia
 Una riga per passo, in ordine di tempo. Gli elementi assenti si indicano con `—`.

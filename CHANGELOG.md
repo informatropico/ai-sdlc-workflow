@@ -2,6 +2,17 @@
 
 Tutte le modifiche rilevanti a questo repository. Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni [SemVer](https://semver.org/lang/it/).
 
+## [0.4.0] - 2026-12-18
+
+### Aggiunto
+- Prefisso di contesto sugli identificativi: ogni Discovery sceglie un prefisso univoco al Passo 0 e le storie si chiamano `<PREFISSO>-S<slice>.<n>` (`PASS-S1.1`). `sdlc-intent` e `sdlc-spec` conservano l'identificativo completo in `intent.md`, `spec.md` e nella "Promozione a feature" della story map.
+- Cross-Context Check (`sdlc-discovery/references/cross-context-check.md`), eseguito da `sdlc-discovery` prima di validare il canvas e da `sdlc-intent` e `sdlc-spec` prima di finalizzare: termini, attori, risorse condivise e assunzioni in conflitto con altri canvas diventano Hotspot bloccanti (`<PREFISSO>-HB<n>`) da decidere con l'utente.
+- Sezioni "Relazioni con altri contesti" e "Hotspot bloccanti" nel canvas; "Impatti su altri contesti" in `intent.md` e `spec.md`; riga "Cross-Context verificato" e "Storie di origine" nella spec.
+
+### Modificato
+- Gli artefatti della Discovery riportano `Prefisso` in intestazione. Le story map senza prefisso vengono riconosciute e, con conferma, migrate.
+- Versione 0.4.0 in `plugin.json` e `gemini-extension.json`.
+
 ## [0.3.0] - 2026-12-18
 
 ### Aggiunto

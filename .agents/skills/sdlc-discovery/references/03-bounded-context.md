@@ -41,6 +41,10 @@ Per i separati sfiorati, annota **cosa entra** e **cosa esce** (comandi, eventi,
 - Non cancellare voci di altri contesti.
 - Tieni le voci in ordine alfabetico.
 
+## Altri contesti del progetto
+
+Prima di chiudere il passo, la skill esegue il Cross-Context Check (`references/cross-context-check.md`): confronta questo canvas con tutti gli altri `docs/discovery/*/03-context-canvas.md`. Tieni presente fin da subito quali attori, risorse e termini potrebbero essere in comune.
+
 ## Errori tipici
 
 - Più contesti principali: si sta esplorando troppo; proponi di separare la Discovery.

@@ -1,6 +1,6 @@
 # Domain Story: <nome del contesto>
 
-_Ultimo aggiornamento: <AAAA-MM-GG> · Stato: <bozza / validato>_
+_Ultimo aggiornamento: <AAAA-MM-GG> · Prefisso: <PREFISSO> · Stato: <bozza / validato>_
 
 ## Caso raccontato
 <Il caso concreto da cui parte la storia, in 1–2 frasi: chi, quando, cosa.>

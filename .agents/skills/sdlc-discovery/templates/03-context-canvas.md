@@ -1,6 +1,6 @@
 # Bounded Context Canvas: <nome del contesto>
 
-_Ultimo aggiornamento: <AAAA-MM-GG> · Fonti: 01-domain-story.md, 02-event-storming.md · Stato: <bozza / validato>_
+_Ultimo aggiornamento: <AAAA-MM-GG> · Fonti: 01-domain-story.md, 02-event-storming.md · Prefisso: <PREFISSO> · Stato: <bozza / validato>_
 
 ## Scopo
 <Perché esiste questo contesto, in una frase.>
@@ -28,6 +28,14 @@ _Ultimo aggiornamento: <AAAA-MM-GG> · Fonti: 01-domain-story.md, 02-event-storm
 
 ## Assunzioni
 - <Assunzione non verificata, con l'Hotspot di origine se c'è (H<n>)>
+
+## Relazioni con altri contesti
+Dal Cross-Context Check. Oppure "Nessun altro contesto da confrontare".
+- <contesto> (<PREFISSO>): <cosa si condivide o si scambia, e in che direzione>
+
+## Hotspot bloccanti
+Il canvas non è `validato` finché ce n'è uno aperto.
+- ⚠ <PREFISSO>-HB1 (con <PREFISSO altro contesto>): <domanda> → <Aperto / Deciso: decisione dell'utente, data>
 
 ## Linguaggio comune
 Termini di questo contesto, aggiunti o aggiornati in `docs/GLOSSARY.md`:

@@ -3,7 +3,7 @@ name: sdlc-discovery
 description: Guida una Domain Discovery in 4 passi obbligatori (Domain Storytelling, EventStorming, Bounded Context Canvas con glossario, User Story Mapping) e salva gli artefatti in docs/discovery/<context-slug>/ e docs/GLOSSARY.md, senza dettagli tecnici. Da usare prima di sdlc-intent, quando si affronta un dominio o un processo nuovo o poco chiaro, o quando l'utente chiede di esplorare il dominio.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 argument-hint: "[nome del contesto o del processo da esplorare]"
 ---
 
@@ -20,13 +20,15 @@ Produce, nel progetto corrente, una mappa condivisa del dominio: cosa succede, c
 - Una domanda alla volta. Non inventare risposte: i dubbi diventano Hotspot (passo 2) o assunzioni (passo 3).
 - Se `docs/GLOSSARY.md` esiste, usa i suoi termini fin dal passo 1. Se l'utente usa un sinonimo, chiedi quale termine tenere.
 - Ogni artefatto ha in testa `Stato: bozza` o `Stato: validato`. Il passo N parte solo se l'artefatto del passo N-1 è `validato`.
+- Ogni artefatto ha in testa anche `Prefisso: <PREFISSO>`. Dopo la validazione del Passo 4 il prefisso non cambia più, perché le feature lo citano.
 
 ## Procedura
 
 ### Passo 0: contesto
 1. Chiedi il nome del contesto o del processo da esplorare (o usa l'argomento) e ricava `<context-slug>`: minuscole, parole separate da trattini, senza accenti.
-2. Se `docs/discovery/<context-slug>/` esiste già, leggi gli artefatti e riprendi dal primo mancante o in `bozza`, dopo averlo confermato con l'utente.
-3. Se `docs/GLOSSARY.md` esiste, leggilo.
+2. Proponi un `<PREFISSO>` per gli identificativi del contesto: 2–5 lettere maiuscole, senza accenti né cifre (per esempio `PASS`, `LEZ`). Controlla nelle intestazioni di `docs/discovery/*/` che nessun altro contesto lo usi già; se è in uso, proponine un altro. Chiedi conferma.
+3. Se `docs/discovery/<context-slug>/` esiste già, leggi gli artefatti e riprendi dal primo mancante o in `bozza`, dopo averlo confermato con l'utente. Se gli artefatti non hanno un prefisso (versioni precedenti del metodo), proponi di aggiungerlo a tutti gli identificativi, comprese le feature già promosse; non farlo senza conferma.
+4. Se `docs/GLOSSARY.md` esiste, leggilo.
 
 ### Passo 1: Domain Storytelling
 1. Leggi `references/01-domain-storytelling.md`.
@@ -46,11 +48,13 @@ Produce, nel progetto corrente, una mappa condivisa del dominio: cosa succede, c
 2. Definisci con l'utente i confini (Principale, Separati sfiorati, Supporto), le responsabilità, le assunzioni e i termini del linguaggio comune.
 3. Leggi `templates/03-context-canvas.md` e scrivi `docs/discovery/<context-slug>/03-context-canvas.md`.
 4. Crea o aggiorna `docs/GLOSSARY.md` seguendo `templates/glossary.md`. Aggiungi o correggi le voci, non cancellare quelle di altri contesti.
-5. **Fermati** e chiedi la validazione di canvas e glossario.
+5. **Cross-Context Check**: leggi `references/cross-context-check.md` ed eseguilo sul canvas appena scritto, confrontandolo con `docs/GLOSSARY.md` e con tutti gli altri `docs/discovery/*/03-context-canvas.md`. Annota Relazioni e Hotspot bloccanti nelle sezioni del canvas.
+6. Se restano Hotspot bloccanti aperti, **fermati**: elencali e non segnare il canvas come `validato` finché l'utente non li ha risolti.
+7. **Fermati** e chiedi la validazione di canvas e glossario.
 
 ### Passo 4: User Story Mapping
 1. Leggi `references/04-story-mapping.md`.
-2. Costruisci il Backbone dalle attività e dagli eventi validati, poi distribuisci le storie nelle 3 slice.
+2. Costruisci il Backbone dalle attività e dagli eventi validati, poi distribuisci le storie nelle 3 slice. Ogni storia ha un identificativo nella forma `<PREFISSO>-S<slice>.<n>` (per esempio `PASS-S1.1`).
 3. Leggi `templates/04-story-map.md` e scrivi `docs/discovery/<context-slug>/04-story-map.md`.
 4. **Fermati** e chiedi la validazione.
 
