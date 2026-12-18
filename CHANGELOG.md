@@ -2,6 +2,19 @@
 
 Tutte le modifiche rilevanti a questo repository. Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni [SemVer](https://semver.org/lang/it/).
 
+## [0.3.0] - 2026-12-18
+
+### Aggiunto
+- Skill `sdlc-discovery`: Domain Discovery in 4 passi validati uno alla volta (Domain Storytelling, EventStorming, Bounded Context Canvas con Ubiquitous Language, User Story Mapping), con un reference e un template per passo, diagrammi Mermaid facoltativi e template del glossario.
+- `docs/GLOSSARY.md` nel progetto ospite come linguaggio comune condiviso.
+- `sdlc-intent`: ponte con la Discovery, che promuove una slice della story map a feature e allinea i termini al glossario. Nel modello di `intent.md`, nuovo campo "Origine".
+- `sdlc-spec`: controllo fisso di coerenza con `docs/GLOSSARY.md`.
+
+### Modificato
+- **Incompatibile**: `sdlc-intent`, `sdlc-spec` e `sdlc-plan` lavorano in `docs/features/<feature-slug>/` (`intent.md -> spec.md -> plan.md`) invece che in `docs/`. Se trovano i vecchi file propongono di spostarli.
+- `sdlc-plan` legge `docs/GLOSSARY.md` per usare gli stessi termini nei task.
+- Versione 0.3.0 in `plugin.json` e `gemini-extension.json`.
+
 ## [0.2.0] - 2026-12-18
 
 ### Aggiunto

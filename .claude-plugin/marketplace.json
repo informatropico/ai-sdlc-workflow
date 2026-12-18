@@ -10,7 +10,7 @@
     {
       "name": "ai-sdlc-workflow",
       "source": "./",
-      "description": "Metodo AI-SDLC personale: skill sdlc-intent, sdlc-spec e sdlc-plan, agnostiche rispetto allo stack."
+      "description": "Metodo AI-SDLC personale: skill sdlc-discovery, sdlc-intent, sdlc-spec e sdlc-plan, agnostiche rispetto allo stack."
     }
   ]
 }

@@ -2,6 +2,8 @@
 
 _Ultimo aggiornamento: <AAAA-MM-GG>_
 
+**Origine**: <`docs/discovery/<context-slug>/04-story-map.md`, Slice N, storie S1.1, S1.2… / Intervista diretta>
+
 ## Problema
 <Quale problema esiste oggi, in 2–4 frasi.>
 

@@ -1,6 +1,6 @@
 # Plan: <titolo breve>
 
-_Ultimo aggiornamento: <AAAA-MM-GG> · Fonti: docs/intent.md, docs/spec.md · Stato: <in attesa di approvazione / approvato>_
+_Ultimo aggiornamento: <AAAA-MM-GG> · Fonti: docs/features/<feature-slug>/intent.md, spec.md · Stato: <in attesa di approvazione / approvato>_
 
 ## Obiettivo
 <Cosa verrà fatto e perché, in 3–5 righe, collegato all'intento e alla spec.>

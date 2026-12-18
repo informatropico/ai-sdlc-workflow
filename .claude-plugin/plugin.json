@@ -1,11 +1,11 @@
 {
   "name": "ai-sdlc-workflow",
   "displayName": "AI-SDLC Workflow",
-  "version": "0.2.0",
-  "description": "Metodo AI-SDLC personale: skill agnostiche rispetto allo stack per guidare intent, spec, plan e i passi successivi del ciclo di sviluppo.",
+  "version": "0.3.0",
+  "description": "Metodo AI-SDLC personale: skill agnostiche rispetto allo stack per guidare discovery, intent, spec, plan e i passi successivi del ciclo di sviluppo.",
   "author": {
     "name": "Informatropico"
   },
   "license": "MIT",
-  "keywords": ["sdlc", "workflow", "planning", "intent", "spec", "ears", "agent-skills"]
+  "keywords": ["sdlc", "workflow", "planning", "discovery", "ddd", "intent", "spec", "ears", "agent-skills"]
 }

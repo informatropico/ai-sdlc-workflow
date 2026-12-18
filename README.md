@@ -6,14 +6,39 @@ Il mio metodo AI-SDLC personale, distribuito come **plugin di Claude Code** ed *
 
 Ogni passo produce un documento nel progetto, in `docs/`, che diventa l'input del passo successivo.
 
+```
+sdlc-discovery  ->  sdlc-intent  ->  sdlc-spec  ->  sdlc-plan
+ (facoltativo)       (per feature)
+```
+
 | Passo | Skill | Output | Contenuto |
 |---|---|---|---|
-| 1 | `sdlc-intent` | `docs/intent.md` | Cosa e perché, senza dettagli tecnici, su una fetta verticale piccola (Story Splitting) |
-| 2 | `sdlc-spec` | `docs/spec.md` | Example Mapping (storia, regole, esempi, domande) e requisiti in sintassi EARS |
-| 3 | `sdlc-plan` | `docs/plan.md` | File da toccare, ordine dei task, rischi, test automatici di verifica |
-| … | (da aggiungere) | | |
+| 0 | `sdlc-discovery` | `docs/discovery/<context-slug>/01…04-*.md`, `docs/GLOSSARY.md` | Domain Storytelling, EventStorming, Bounded Context Canvas con glossario, User Story Mapping. Si valida ogni passo prima del successivo |
+| 1 | `sdlc-intent` | `docs/features/<feature-slug>/intent.md` | Cosa e perché, senza dettagli tecnici: promuove una slice della story map, oppure intervista e Story Splitting |
+| 2 | `sdlc-spec` | `docs/features/<feature-slug>/spec.md` | Example Mapping e requisiti in sintassi EARS, coerenti con il glossario |
+| 3 | `sdlc-plan` | `docs/features/<feature-slug>/plan.md` | File da toccare, ordine dei task, rischi, test automatici di verifica |
 
-Ogni skill si ferma se manca il documento del passo precedente: `sdlc-spec` richiede `docs/intent.md`, `sdlc-plan` richiede `docs/intent.md` e `docs/spec.md`. `sdlc-plan` non scrive codice: chiede approvazione esplicita sul piano.
+- La Discovery è facoltativa ma consigliata per domini nuovi o poco chiari. Si fa una volta per contesto; da una story map nascono più feature.
+- Ogni skill si ferma se manca il documento del passo precedente della stessa feature. `sdlc-plan` non scrive codice: chiede approvazione esplicita sul piano.
+- `docs/GLOSSARY.md` è il linguaggio comune del progetto: la Discovery lo crea, `sdlc-intent` e `sdlc-spec` lo controllano e lo aggiornano, così i termini non cambiano da una slice all'altra.
+
+### Documenti nel progetto ospite
+
+```
+docs/
+├── GLOSSARY.md                    # linguaggio comune, condiviso da tutte le feature
+├── discovery/
+│   └── <context-slug>/
+│       ├── 01-domain-story.md
+│       ├── 02-event-storming.md
+│       ├── 03-context-canvas.md
+│       └── 04-story-map.md        # slice da promuovere a feature
+└── features/
+    └── <feature-slug>/
+        ├── intent.md
+        ├── spec.md
+        └── plan.md
+```
 
 ## Architettura
 
@@ -22,7 +47,7 @@ Ogni skill si ferma se manca il documento del passo precedente: `sdlc-spec` rich
 - **Una sola fonte**: il metodo vive qui ed è condiviso da tutti i progetti, invece di essere copiato in ognuno.
 - **Versionato**: ogni modifica ha una versione e un changelog; i progetti scelgono quando aggiornare.
 - **Agnostico**: qui non c'è nulla di specifico di un linguaggio o framework. Le regole di stack restano nei repository dei progetti (per esempio nei loro `CLAUDE.md` / `GEMINI.md`).
-- **Nessun inquinamento**: i repository dei progetti non contengono copie delle skill, solo i documenti prodotti (`docs/intent.md`, `docs/spec.md`, `docs/plan.md`).
+- **Nessun inquinamento**: i repository dei progetti non contengono copie delle skill, solo i documenti prodotti in `docs/`.
 
 ### Struttura
 
@@ -33,10 +58,11 @@ ai-sdlc-workflow/
 │   └── marketplace.json     # marketplace locale "ai-sdlc"
 ├── gemini-extension.json    # manifest dell'estensione Gemini CLI
 ├── .agents/skills/          # FONTE CANONICA delle skill (standard agentskills.io)
-│   ├── sdlc-intent/
+│   ├── sdlc-discovery/
 │   │   ├── SKILL.md
 │   │   ├── templates/       # modelli dei documenti, caricati solo al momento di scriverli
 │   │   └── references/      # guide di approfondimento, caricate solo quando servono
+│   ├── sdlc-intent/ …
 │   ├── sdlc-spec/ …
 │   └── sdlc-plan/ …
 ├── skills -> .agents/skills # symlink: cartella predefinita letta da Claude Code e Gemini CLI
@@ -76,17 +102,17 @@ claude --plugin-dir /percorso/ai-sdlc-workflow
 /plugin install ai-sdlc-workflow@ai-sdlc
 ```
 
-Le skill si invocano come `/ai-sdlc-workflow:sdlc-intent`, `/ai-sdlc-workflow:sdlc-spec` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
+Le skill si invocano come `/ai-sdlc-workflow:sdlc-discovery`, `/ai-sdlc-workflow:sdlc-intent`, `/ai-sdlc-workflow:sdlc-spec` e `/ai-sdlc-workflow:sdlc-plan`, oppure Claude le usa da solo quando la richiesta corrisponde alla loro descrizione.
 
 ## Installazione in Gemini CLI
 
 **Installazione da GitHub (consigliata, bloccata su una versione):**
 
 ```bash
-gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.2.0
+gemini extensions install https://github.com/informatropico/ai-sdlc-workflow --ref v0.3.0
 ```
 
-Sostituisci `v0.2.0` con il tag più recente (vedi `CHANGELOG.md`).
+Sostituisci `v0.3.0` con il tag più recente (vedi `CHANGELOG.md`).
 
 **Collegamento live a una copia locale** (per sviluppare il metodo: le modifiche sono subito visibili):
 
@@ -108,7 +134,7 @@ Quando il metodo evolve:
 
 1. Modifica le skill in `.agents/skills/`.
 2. Aggiorna **insieme** la versione in `.claude-plugin/plugin.json` e `gemini-extension.json`, e aggiungi una voce in `CHANGELOG.md`.
-3. Fai commit, crea un tag e pubblica entrambi: `git tag -a v0.2.0 -m "v0.2.0"` poi `git push origin main v0.2.0`.
+3. Fai commit, crea un tag e pubblica entrambi: `git tag -a v0.3.0 -m "v0.3.0"` poi `git push origin main v0.3.0`.
 
 Poi, lato progetti:
 
@@ -117,9 +143,15 @@ Poi, lato progetti:
 | Claude Code | `--plugin-dir` | Niente: legge sempre i file correnti |
 | Claude Code | marketplace (GitHub o locale) | `/plugin marketplace update ai-sdlc`, poi riavvia la sessione. Con il `version` impostato, Claude Code tiene la versione installata finché non la cambi: ricordati il passo 2 |
 | Gemini CLI | `extensions link` | Niente: il collegamento è live |
-| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.2.0` |
+| Gemini CLI | `extensions install` | `gemini extensions update ai-sdlc-workflow` (oppure `--all`). Se l'estensione è bloccata su un tag e non passa al nuovo, reinstallala: `gemini extensions uninstall ai-sdlc-workflow`, poi `install … --ref v0.3.0` |
 
-Dopo l'aggiornamento, controlla con `/skills list` (Gemini) o con `/` seguito da `ai-sdlc-workflow:` (Claude Code) che compaiano tutte le skill, compresa `sdlc-spec`.
+Dopo l'aggiornamento, controlla con `/skills list` (Gemini) o con `/` seguito da `ai-sdlc-workflow:` (Claude Code) che compaiano tutte le skill, compresa `sdlc-discovery`.
+
+### Note per il passaggio a v0.3.0
+
+- Nuova skill `sdlc-discovery`, a monte di `sdlc-intent`, che scrive in `docs/discovery/<context-slug>/` e in `docs/GLOSSARY.md`.
+- **Modifica incompatibile**: intent, spec e plan si spostano da `docs/` a `docs/features/<feature-slug>/`, anche senza Discovery. Nei progetti esistenti sposta i file con, per esempio, `mkdir -p docs/features/<feature-slug> && git mv docs/intent.md docs/spec.md docs/plan.md docs/features/<feature-slug>/` (solo quelli che esistono). Se non lo fai, le skill trovano i vecchi file e propongono di spostarli, ma non lo fanno da sole.
+- `sdlc-intent` e `sdlc-spec` controllano i termini con `docs/GLOSSARY.md`, quando esiste.
 
 ### Note per il passaggio a v0.2.0
 

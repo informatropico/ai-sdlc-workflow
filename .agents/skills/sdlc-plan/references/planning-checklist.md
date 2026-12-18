@@ -1,11 +1,12 @@
 # Checklist di pianificazione
 
-Applicala prima di scrivere `docs/plan.md`.
+Applicala prima di scrivere `docs/features/<feature-slug>/plan.md`.
 
 ## Copertura
 - [ ] Ogni criterio di successo dell'intento è coperto da almeno un task e da una verifica.
 - [ ] Ogni requisito EARS della spec (R…) e ogni caso limite o non funzionale (N…) ha almeno un task e un test in "Proof".
 - [ ] Le assunzioni della spec non sono contraddette dal piano.
+- [ ] Task e test usano i termini di `docs/GLOSSARY.md`, se esiste.
 - [ ] Ciò che l'intento mette fuori ambito non compare nei task.
 
 ## Task

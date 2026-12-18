@@ -1,6 +1,8 @@
 # Spec: <titolo breve>
 
-_Ultimo aggiornamento: <AAAA-MM-GG> · Fonte: docs/intent.md · Stato: <bozza / approvata>_
+_Ultimo aggiornamento: <AAAA-MM-GG> · Fonte: docs/features/<feature-slug>/intent.md · Stato: <bozza / approvata>_
+
+_Glossario verificato: <AAAA-MM-GG / docs/GLOSSARY.md assente>_
 
 ## Contesto
 <Sintesi dell'intento collegato in 2–3 righe: problema e risultato atteso.>

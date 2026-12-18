@@ -1,7 +1,7 @@
 # Sintassi EARS
 
 EARS (Easy Approach to Requirements Syntax) dà una forma fissa ai requisiti funzionali, così ognuno ha un solo significato e si può verificare.
-Leggi questo file quando scrivi i requisiti di `docs/spec.md`.
+Leggi questo file quando scrivi i requisiti di `docs/features/<feature-slug>/spec.md`.
 
 Le parole chiave restano in inglese, il resto della frase è nella lingua della spec. `<system>` è il nome del sistema o del componente, come lo chiama l'utente.
 

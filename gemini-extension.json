@@ -1,5 +1,5 @@
 {
   "name": "ai-sdlc-workflow",
-  "version": "0.2.0",
-  "description": "Metodo AI-SDLC personale: skill agnostiche rispetto allo stack per guidare intent, spec, plan e i passi successivi del ciclo di sviluppo."
+  "version": "0.3.0",
+  "description": "Metodo AI-SDLC personale: skill agnostiche rispetto allo stack per guidare discovery, intent, spec, plan e i passi successivi del ciclo di sviluppo."
 }
